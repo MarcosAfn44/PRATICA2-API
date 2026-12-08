@@ -1,26 +1,26 @@
-import br.edu.fatecpg.consultacep.model.Endereco;
+import br.edu.fatecpg.consultacep.modelo.Endereco;
 import br.edu.fatecpg.consultacep.service.API;
+import br.edu.fatecpg.consultacep.service.DateTime;
 import com.google.gson.Gson;
+import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.io.BufferedReader;
 import java.util.Scanner;
-import br.edu.fatecpg.consultacep.service.DateTime;
 
 public class Main {
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
 
         while (true) {
-            System.out.println("\n--- Menu de Consulta de CEP ---");
+            System.out.println("\n--- Menu de Consulta do CEP ---");
             System.out.println("1. Consultar CEP");
             System.out.println("2. Listar CEPs Consultados");
             System.out.println("3. Sair");
             System.out.print("Escolha uma opção: ");
 
             int opcao = scan.nextInt();
-            scan.nextLine(); // Consumir a nova linha
+            scan.nextLine(); // Consumir quebra de linha
 
             if (opcao == 1) {
                 System.out.print("Digite o CEP (apenas números): ");
@@ -83,9 +83,7 @@ public class Main {
     }
 
     private static boolean validarCEP(String cep) {
-        // Remove qualquer caractere que não seja dígito
-        cep = cep.replaceAll("[^0-9]", "");
-        // Verifica se o CEP tem 8 dígitos
-        return cep.length() == 8;
+        String digitos = cep.replaceAll("[^0-9]", "");
+        return digitos.length() == 8;
     }
 }
